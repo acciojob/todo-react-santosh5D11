@@ -1,13 +1,32 @@
-
-import React from "react";
-import './../styles/App.css';
+import React, { useState } from "react";
+import Todo from "./Todo";
+import "./../styles/App.css";
 
 const App = () => {
-  return (
-    <div>
-        {/* Do not remove the main div */}
-    </div>
-  )
-}
+  const [task, setTask] = useState("");
+  const [todos, setTodos] = useState([]);
 
-export default App
+  function handleAddTodo() {
+    if (task.trim() === "") return;
+
+    setTodos([...todos, task.trim()]);
+    setTask("");
+  }
+
+  function handleDelete(index) {
+    setTodos(todos.filter((_, i) => i !== index));
+  }
+  return (
+    <div className="app">
+      <Todo
+        task={task}
+        todos={todos}
+        setTask={setTask}
+        handleAddTodo={handleAddTodo}
+        handleDelete={handleDelete}
+      />
+    </div>
+  );
+};
+
+export default App;
